@@ -56,7 +56,7 @@ const IMS = {
   hiringTeaser: {
     eyebrow:  "HIRING REVOLUTION",
     heading:  "The Future of Talent Acquisition.",
-    body:     "Our AI Hiring Portal eliminates bias and identifies the ideal-candidate profile through multidimensional neural matching. Experience a 70% reduction in time-to-hire.",
+    body:     "Our AI Hiring Portal eliminates bias and identifies the ideal-candidate profile through multidimensional neural matching. Experience upto 70% reduction in time-to-hire and processing via our integrated HRMS.",
     features: [
       { title: "Predictive Fit Scoring",  body: "Matches technical skills and cultural alignment with 98% accuracy." },
       { title: "Automated Vetting",       body: "Real-time technical assessments powered by specialised AI agents." },
@@ -97,8 +97,8 @@ const IMS = {
     heading: "AI-Driven SEO Orchestration.",
     body:    "Skip guessing the algorithm. Our neural search engine mirrors modern search crawlers to optimise your digital footprint for peak organic visibility and authority.",
     stats: [
-      { value: "0.4s",  label: "OPTIMISATION CYCLE" },
-      { value: "412%",  label: "ORGANIC GROWTH AVG." },
+      { value: "24 hr",  label: "OPTIMISATION CYCLE" },
+      { value: "UPTO 412%",  label: "ORGANIC GROWTH AVG." },
     ],
     features: [
       { icon: "share",   title: "Semantic Mapping",   body: "Connecting content to intent through advanced NLP architectures." },

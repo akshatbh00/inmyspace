@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SEO Engine — In My Space</title>
+  <link rel="stylesheet" href="assets/css/main.css"/>
+</head>
+<body>
+<nav id="nav"></nav>
+
+<main class="page neural">
+
+  <!-- Hero -->
+  <section class="sec" style="padding-top:80px">
+    <div class="wrap">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px" class="fade-up">
+        <div style="width:24px;height:1px;background:var(--primary)"></div>
+        <span class="label cyan" id="se-ey"></span>
+      </div>
+      <h1 class="h-hero fade-up d1" style="max-width:680px">
+        <span id="se-h1" style="display:block"></span>
+        <span id="se-h2" style="display:block" class="cyan glow-text"></span>
+      </h1>
+      <p class="body-lg fade-up d2" style="margin-top:18px;max-width:520px" id="se-body"></p>
+
+      <!-- Stats -->
+      <div class="grid4" style="margin-top:52px" id="se-stats"></div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="sec" style="background:var(--surface-lowest)">
+    <div class="wrap">
+      <h2 class="h-xl" style="margin-bottom:40px;max-width:500px" data-r>Everything your organic growth needs.</h2>
+      <div class="grid-auto" id="se-feats"></div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head center">
+        <h2 class="h-xl" data-r>How it works.</h2>
+        <p class="body-lg" style="max-width:440px;margin-top:10px" data-r>Four phases. Continuous improvement. Zero guesswork.</p>
+      </div>
+      <div class="grid4" id="se-process"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="cta-banner">
+      <h2 class="h-xl" data-r>Stop guessing the algorithm.</h2>
+      <p class="body-lg" style="max-width:440px;margin:12px auto 0" data-r>Let AI-driven SEO orchestration do the heavy lifting while you focus on your business.</p>
+      <div class="cta-btns">
+        <a href="contact.html" class="btn btn-primary">GET STARTED</a>
+        <a href="contact.html" class="btn btn-ghost">CONTACT SALES</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer id="footer"></footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  buildNav('SEO Engine');
+  buildFooter();
+
+  const s = IMS.seo;
+  q('#se-ey').textContent   = s.hero.eyebrow;
+  q('#se-h1').textContent   = s.hero.heading1;
+  q('#se-h2').textContent   = s.hero.heading2;
+  q('#se-body').textContent = s.hero.body;
+
+  q('#se-stats').innerHTML = s.stats.map(st => `
+    <div class="stat-block" data-r>
+      <div class="label dimmed" style="margin-bottom:8px">${st.label}</div>
+      <div class="stat-val">${st.value}</div>
+    </div>`).join('');
+
+  q('#se-feats').innerHTML = s.features.map(f => `
+    <div class="seo-feat card" data-r>
+      <div class="seo-feat-icon"><span class="material-symbols-outlined">${f.icon}</span></div>
+      <p class="h-sm" style="margin-bottom:7px">${f.title}</p>
+      <p class="body-sm">${f.body}</p>
+    </div>`).join('');
+
+  q('#se-process').innerHTML = s.process.map(p => `
+    <div class="step-card" data-r>
+      <div class="step-num">${p.step}</div>
+      <p class="h-sm" style="margin:10px 0 8px">${p.title}</p>
+      <p class="body-sm">${p.body}</p>
+    </div>`).join('');
+});
+</script>
+</body>
+</html>

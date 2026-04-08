@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CRM / HRMS — In My Space</title>
+  <link rel="stylesheet" href="assets/css/main.css"/>
+</head>
+<body>
+<nav id="nav"></nav>
+
+<main class="page neural">
+
+  <!-- Hero -->
+  <section class="sec" style="padding-top:80px">
+    <div class="wrap">
+      <span class="label cyan fade-up" id="cr-ey"></span>
+      <h1 class="h-hero fade-up d1" style="margin-top:14px">
+        <span id="cr-h1" style="display:block"></span>
+        <span id="cr-h2" style="display:block" class="cyan glow-text"></span>
+      </h1>
+      <p class="body-lg fade-up d2" style="margin-top:18px;max-width:520px" id="cr-body"></p>
+    </div>
+  </section>
+
+  <!-- Modules -->
+  <div id="cr-modules"></div>
+
+  <!-- CTA -->
+  <section>
+    <div class="cta-banner">
+      <h2 class="h-xl" data-r>One platform. Every workflow.</h2>
+      <p class="body-lg" style="max-width:440px;margin:12px auto 0" data-r>Deploy the full IMS stack and unify your operational intelligence in a single interface.</p>
+      <div class="cta-btns">
+        <a href="contact.html" class="btn btn-primary">REQUEST DEMO</a>
+        <a href="contact.html" class="btn btn-ghost">CONTACT SALES</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer id="footer"></footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  buildNav('CRM / HRMS');
+  buildFooter();
+
+  const c = IMS.crm;
+  q('#cr-ey').textContent   = c.hero.eyebrow;
+  q('#cr-h1').textContent   = c.hero.heading1;
+  q('#cr-h2').textContent   = c.hero.heading2;
+  q('#cr-body').textContent = c.hero.body;
+
+  q('#cr-modules').innerHTML = c.modules.map((m, i) => `
+    <section class="sec${i%2===1?' sec':''}${i%2===1?' ':"}"}" style="background:${i%2===1?'var(--surface-lowest)':'var(--surface)'}">
+      <div class="wrap">
+        <div class="split" style="gap:60px">
+          ${i%2===0 ? left(m) + right(m) : right(m) + left(m)}
+        </div>
+      </div>
+    </section>`).join('');
+
+  function left(m) { return `<div data-r>
+    <span class="tag tag-cyan" style="display:inline-block;margin-bottom:16px">${m.tag}</span>
+    <h2 class="h-xl" style="margin-bottom:14px">${m.heading}</h2>
+    <p class="body-lg">${m.body}</p>
+    <div class="check-list">
+      ${m.features.map(f=>`<div class="check-item"><span class="material-symbols-outlined">check_circle</span>${f}</div>`).join('')}
+    </div>
+    <div style="display:flex;gap:10px;margin-top:28px">
+      <a href="contact.html" class="btn btn-primary">Request Demo</a>
+      <a href="#" class="btn btn-ghost">View Docs</a>
+    </div>
+  </div>`; }
+
+  function right(m) { return `<div data-r>
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:28px;padding:28px;background:var(--surface-low);border-radius:var(--r-sm)">
+      <div class="mgmt-icon" style="margin:0;flex-shrink:0"><span class="material-symbols-outlined">${m.icon}</span></div>
+      <div>
+        <div class="label dimmed" style="margin-bottom:4px">${m.tag}</div>
+        <div class="h-sm">${m.heading}</div>
+      </div>
+    </div>
+    <div class="grid3" style="gap:3px">
+      ${m.stats.map(s=>`<div class="stat-block">
+        <div class="label dimmed" style="margin-bottom:8px">${s.label}</div>
+        <div class="stat-val">${s.value}</div>
+      </div>`).join('')}
+    </div>
+  </div>`; }
+});
+</script>
+</body>
+</html>

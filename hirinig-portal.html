@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Hiring Portal — In My Space</title>
+  <link rel="stylesheet" href="assets/css/main.css"/>
+</head>
+<body>
+<nav id="nav"></nav>
+
+<main class="page neural">
+
+  <!-- Hero -->
+  <section class="sec" style="padding-top:80px">
+    <div class="wrap">
+      <span class="label cyan fade-up" id="hp-ey"></span>
+      <h1 class="h-hero fade-up d1" style="margin-top:14px;max-width:700px">
+        <span id="hp-h1" style="display:block"></span>
+        <span id="hp-h2" style="display:block" class="cyan glow-text"></span>
+      </h1>
+      <p class="body-lg fade-up d2" style="margin-top:18px;max-width:520px" id="hp-body"></p>
+
+      <!-- Stats row -->
+      <div class="grid4" style="margin-top:48px" id="hp-stats"></div>
+    </div>
+  </section>
+
+  <!-- Audience cards -->
+  <section class="sec-sm">
+    <div class="wrap">
+      <div class="grid2" id="hp-audiences"></div>
+    </div>
+  </section>
+
+  <!-- Vetting Pipeline preview -->
+  <section class="sec" style="background:var(--surface-lowest)">
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px">
+        <div>
+          <h2 class="h-lg" data-r>Vetting Pipeline</h2>
+          <p class="body-sm" style="margin-top:6px">Automated synthesis of 42 active hiring streams.</p>
+        </div>
+        <a href="contact.html" class="label cyan" style="display:flex;align-items:center;gap:6px">
+          VIEW MASTER LOG <span class="material-symbols-outlined" style="font-size:14px">arrow_forward</span>
+        </a>
+      </div>
+      <div class="grid4" id="hp-cands"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="cta-banner">
+      <h2 class="h-xl" data-r>Start hiring with neural precision.</h2>
+      <p class="body-lg" style="max-width:440px;margin:12px auto 0" data-r>Post your first role and receive AI-shortlisted candidates within 24 hours.</p>
+      <div class="cta-btns">
+        <a href="contact.html" class="btn btn-primary">POST A JOB</a>
+        <a href="#signin" class="btn btn-ghost">SIGN IN</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer id="footer"></footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  buildNav('AI Hiring');
+  buildFooter();
+
+  const h = IMS.hiring;
+  q('#hp-ey').textContent   = h.hero.eyebrow;
+  q('#hp-h1').textContent   = h.hero.heading1;
+  q('#hp-h2').textContent   = h.hero.heading2;
+  q('#hp-body').textContent = h.hero.body;
+
+  q('#hp-stats').innerHTML = h.stats.map(s => `
+    <div class="stat-block" data-r>
+      <div class="label dimmed" style="margin-bottom:8px">${s.label}</div>
+      <div class="stat-val">${s.value}</div>
+    </div>`).join('');
+
+  q('#hp-audiences').innerHTML = h.audiences.map((a,i) => `
+    <div class="audience-card" data-r style="animation-delay:${i*0.1}s">
+      <span class="tag tag-cyan" style="margin-bottom:18px;display:inline-block">${a.tag}</span>
+      <h2 class="h-lg" style="margin-bottom:14px">${a.heading}</h2>
+      <p class="body-lg">${a.body}</p>
+      <div class="check-list">
+        ${a.features.map(f=>`<div class="check-item"><span class="material-symbols-outlined">check_circle</span>${f}</div>`).join('')}
+      </div>
+      <a href="${a.cta.href}" class="btn btn-primary" style="margin-top:28px;display:inline-flex">${a.cta.label}</a>
+    </div>`).join('');
+
+  buildCandidates('hp-cands');
+});
+</script>
+</body>
+</html>

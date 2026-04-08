@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>In My Space — Intelligent Systems. Human Spaces.</title>
+  <link rel="stylesheet" href="assets/css/main.css"/>
+</head>
+<body>
+
+<nav id="nav"></nav>
+
+<!-- ══ HERO ═════════════════════════════════════════════════ -->
+<section class="page hero-wrap neural">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+
+  <!-- Neural SVG lines -->
+  <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.07;pointer-events:none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="g1" x1="0%" x2="100%" y1="0%" y2="100%">
+        <stop offset="0%" style="stop-color:#00e5ff;stop-opacity:1"/>
+        <stop offset="100%" style="stop-color:transparent"/>
+      </linearGradient>
+    </defs>
+    <path d="M-100 200 Q300 80 700 220 T1600 180" fill="none" stroke="url(#g1)" stroke-width="1"/>
+    <path d="M-100 450 Q400 330 900 460 T1800 420" fill="none" stroke="url(#g1)" stroke-width="0.8"/>
+    <path d="M900 -60 Q950 350 860 700 T1050 1200" fill="none" stroke="url(#g1)" stroke-width="0.6"/>
+  </svg>
+
+  <div class="wrap-lg" style="display:flex;align-items:center;justify-content:space-between;width:100%;position:relative;z-index:2">
+
+    <!-- Left copy -->
+    <div class="hero-content">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px" class="fade-up">
+        <div class="dot"></div>
+        <span class="label muted" id="h-eyebrow"></span>
+      </div>
+      <h1 class="h-hero fade-up d1">
+        <span id="h-l1" style="display:block"></span>
+        <span id="h-l2" style="display:block" class="cyan glow-text"></span>
+      </h1>
+      <p class="body-lg fade-up d2" style="max-width:480px;margin-top:22px" id="h-body"></p>
+      <div style="display:flex;gap:12px;margin-top:32px;flex-wrap:wrap" class="fade-up d3" id="h-ctas"></div>
+    </div>
+
+    <!-- Right badge -->
+    <div class="hero-right fade-up d4">
+      <div class="hero-badge">
+        <div class="label cyan" style="margin-bottom:10px" id="h-badge"></div>
+        <div class="badge-screen">
+          <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.12" xmlns="http://www.w3.org/2000/svg">
+            <line x1="0" y1="33%" x2="100%" y2="33%" stroke="#3b494c" stroke-width="0.5"/>
+            <line x1="0" y1="66%" x2="100%" y2="66%" stroke="#3b494c" stroke-width="0.5"/>
+            <line x1="33%" y1="0" x2="33%" y2="100%" stroke="#3b494c" stroke-width="0.5"/>
+            <line x1="66%" y1="0" x2="66%" y2="100%" stroke="#3b494c" stroke-width="0.5"/>
+          </svg>
+          <svg style="position:absolute;inset:0;width:100%;height:100%" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 85 Q55 45 115 72 T240 52 T360 62" fill="none" stroke="#c3f5ff" stroke-width="1.5" opacity="0.65"/>
+            <path d="M0 105 Q80 72 160 92 T290 76" fill="none" stroke="#00e5ff" stroke-width="0.8" opacity="0.4"/>
+            <circle cx="115" cy="72" r="3" fill="#c3f5ff" opacity="0.9"/>
+            <circle cx="240" cy="52" r="3" fill="#c3f5ff" opacity="0.9"/>
+          </svg>
+          <span class="label cyan" style="position:absolute;bottom:10px;right:12px">LIVE</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ COMPETENCIES ══════════════════════════════════════════ -->
+<section class="sec" style="background:var(--surface-lowest)">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:52px">
+      <div style="max-width:480px">
+        <h2 class="h-xl" data-r id="c-head"></h2>
+        <p class="body-lg" style="margin-top:10px" data-r id="c-body"></p>
+      </div>
+      <span class="label dimmed" data-r id="c-counter"></span>
+    </div>
+    <div class="grid4" id="comp-grid"></div>
+  </div>
+</section>
+
+<!-- ══ HIRING TEASER ════════════════════════════════════════ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="label cyan" data-r id="ht-ey"></span>
+        <h2 class="h-xl" style="margin-top:12px" data-r id="ht-head"></h2>
+        <p class="body-lg" style="margin-top:14px;max-width:420px" data-r id="ht-body"></p>
+        <div id="ht-feats" style="margin-top:26px"></div>
+        <a class="label cyan" style="display:inline-flex;align-items:center;gap:6px;margin-top:22px" data-r id="ht-cta" href="#">
+          <span id="ht-cta-lbl"></span>
+          <span class="material-symbols-outlined" style="font-size:15px">arrow_forward</span>
+        </a>
+      </div>
+      <div class="hub-card" data-r>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <span style="font-family:var(--font-head);font-size:0.95rem;font-weight:600">Talent Analytics Hub</span>
+          <span class="label dimmed">LIVE</span>
+        </div>
+        <div class="hub-stats" id="ht-stats"></div>
+        <div class="hub-bars" id="ht-bars"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MANAGEMENT TEASER ════════════════════════════════════ -->
+<section class="sec" style="background:var(--surface-lowest)">
+  <div class="wrap">
+    <div class="sec-head center">
+      <h2 class="h-xl" data-r id="m-head"></h2>
+      <p class="body-lg" style="margin-top:12px;max-width:560px" data-r id="m-body"></p>
+    </div>
+    <div class="grid2" id="mgmt-grid"></div>
+  </div>
+</section>
+
+<!-- ══ SEO TEASER ════════════════════════════════════════════ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="seo-split">
+      <!-- Left -->
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px" data-r>
+          <div style="width:24px;height:1px;background:var(--primary)"></div>
+          <span class="label cyan" id="seo-ey"></span>
+        </div>
+        <h2 class="h-xl" data-r id="seo-head"></h2>
+        <p class="body-lg" style="margin-top:14px;max-width:380px" data-r id="seo-body"></p>
+        <div style="display:flex;gap:36px;margin-top:30px" id="seo-stats"></div>
+        <a class="btn btn-outline" style="margin-top:28px;display:inline-flex" data-r id="seo-cta" href="#"></a>
+      </div>
+      <!-- Right: feature grid -->
+      <div class="grid2" id="seo-feats" style="gap:3px;align-content:start"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA BANNER ═══════════════════════════════════════════ -->
+<section>
+  <div class="cta-banner">
+    <h2 class="h-xl" data-r id="cta-head"></h2>
+    <p class="body-lg" style="max-width:480px;margin:12px auto 0" data-r id="cta-body"></p>
+    <div class="cta-btns" id="cta-btns"></div>
+  </div>
+</section>
+
+<footer id="footer"></footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  buildNav('Services');
+  buildFooter();
+
+  // Hero
+  const h = IMS.hero;
+  q('#h-eyebrow').textContent = h.eyebrow;
+  q('#h-l1').textContent      = h.line1;
+  q('#h-l2').textContent      = h.line2;
+  q('#h-body').textContent    = h.body;
+  q('#h-badge').textContent   = h.badge;
+  q('#h-ctas').innerHTML = `<a href="${h.cta1.href}" class="btn btn-primary">${h.cta1.label}</a>
+    <a href="${h.cta2.href}" class="btn btn-ghost">${h.cta2.label}</a>`;
+
+  // Competencies
+  const co = IMS.competencies;
+  q('#c-head').textContent    = co.heading;
+  q('#c-body').textContent    = co.body;
+  q('#c-counter').textContent = co.counter;
+  q('#comp-grid').innerHTML   = co.items.map((c,i) => `
+    <div class="comp-card card" data-r style="animation-delay:${i*0.08}s">
+      <div class="comp-icon"><span class="material-symbols-outlined">${c.icon}</span></div>
+      <p class="h-sm">${c.title}</p>
+      <p class="body-sm">${c.body}</p>
+    </div>`).join('');
+
+  // Hiring teaser
+  const ht = IMS.hiringTeaser;
+  q('#ht-ey').textContent       = ht.eyebrow;
+  q('#ht-head').textContent     = ht.heading;
+  q('#ht-body').textContent     = ht.body;
+  q('#ht-cta').href             = ht.cta.href;
+  q('#ht-cta-lbl').textContent  = ht.cta.label;
+  q('#ht-feats').innerHTML = ht.features.map(f => `
+    <div class="feat-row" data-r>
+      <div class="feat-dot"></div>
+      <div><p class="h-sm" style="font-size:0.88rem;margin-bottom:3px">${f.title}</p>
+      <p class="body-sm">${f.body}</p></div>
+    </div>`).join('');
+  q('#ht-stats').innerHTML = ht.stats.map(s => `
+    <div><div class="label dimmed" style="margin-bottom:5px">${s.label}</div>
+    <div class="hub-val">${s.value}</div></div>`).join('');
+  buildHubBars('ht-bars');
+
+  // Management teaser
+  const mt = IMS.mgmtTeaser;
+  q('#m-head').textContent = mt.heading;
+  q('#m-body').textContent = mt.body;
+  q('#mgmt-grid').innerHTML = mt.cards.map((c,i) => `
+    <div class="mgmt-card card" data-r style="animation-delay:${i*0.1}s">
+      <div class="mgmt-icon"><span class="material-symbols-outlined">${c.icon}</span></div>
+      <p class="h-sm" style="margin-bottom:10px">${c.title}</p>
+      <p class="body-sm">${c.body}</p>
+      <div class="mgmt-tags">${c.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <a href="${c.href}" class="label cyan" style="display:inline-flex;align-items:center;gap:4px;margin-top:18px">
+        EXPLORE <span class="material-symbols-outlined" style="font-size:13px">arrow_forward</span>
+      </a>
+    </div>`).join('');
+
+  // SEO teaser
+  const st = IMS.seoTeaser;
+  q('#seo-ey').textContent   = st.eyebrow;
+  q('#seo-head').textContent = st.heading;
+  q('#seo-body').textContent = st.body;
+  q('#seo-cta').textContent  = st.cta.label;
+  q('#seo-cta').href         = st.cta.href;
+  q('#seo-stats').innerHTML  = st.stats.map(s => `
+    <div><div class="seo-stat-val cyan glow-text">${s.value}</div>
+    <div class="label dimmed" style="margin-top:4px">${s.label}</div></div>`).join('');
+  q('#seo-feats').innerHTML  = st.features.map(f => `
+    <div class="seo-feat card" data-r>
+      <div class="seo-feat-icon"><span class="material-symbols-outlined">${f.icon}</span></div>
+      <p class="h-sm" style="font-size:0.82rem;margin-bottom:5px">${f.title}</p>
+      <p class="body-sm" style="font-size:0.74rem">${f.body}</p>
+    </div>`).join('');
+
+  // CTA
+  const ct = IMS.ctaBanner;
+  q('#cta-head').textContent = ct.heading;
+  q('#cta-body').textContent = ct.body;
+  q('#cta-btns').innerHTML = `<a href="${ct.cta1.href}" class="btn btn-primary">${ct.cta1.label}</a>
+    <a href="${ct.cta2.href}" class="btn btn-ghost">${ct.cta2.label}</a>`;
+});
+</script>
+</body>
+</html>

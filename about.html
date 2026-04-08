@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — In My Space</title>
+  <link rel="stylesheet" href="assets/css/main.css"/>
+</head>
+<body>
+<nav id="nav"></nav>
+
+<main class="page neural">
+
+  <!-- Hero -->
+  <section class="sec" style="padding-top:80px">
+    <div class="wrap" style="max-width:800px">
+      <span class="label cyan fade-up" id="ab-ey"></span>
+      <h1 class="h-hero fade-up d1" style="margin-top:14px" id="ab-head"></h1>
+      <p class="body-lg fade-up d2" style="margin-top:20px;font-size:1rem;line-height:1.8" id="ab-body"></p>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="sec-sm" style="background:var(--surface-lowest)">
+    <div class="wrap"><div class="grid4" id="ab-stats"></div></div>
+  </section>
+
+  <!-- Mission / Approach -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="grid2">
+        <div style="background:var(--surface-low);padding:40px" data-r>
+          <span class="label cyan" style="display:block;margin-bottom:16px">OUR MISSION</span>
+          <h2 class="h-lg" style="margin-bottom:14px">Intelligence that empowers people.</h2>
+          <p class="body-lg" id="ab-mission"></p>
+        </div>
+        <div style="background:var(--surface-mid);padding:40px;position:relative;overflow:hidden" data-r>
+          <div style="position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,rgba(195,245,255,0.05) 0%,transparent 60%);pointer-events:none"></div>
+          <span class="label cyan" style="display:block;margin-bottom:16px">OUR APPROACH</span>
+          <h2 class="h-lg" style="margin-bottom:14px">Precision over noise.</h2>
+          <p class="body-lg" id="ab-approach"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="sec" style="background:var(--surface-lowest)">
+    <div class="wrap">
+      <div style="margin-bottom:36px">
+        <span class="label dimmed">THE TEAM</span>
+      </div>
+      <div class="grid4" id="ab-team"></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="cta-banner">
+      <h2 class="h-xl" data-r>Join the intelligent enterprise.</h2>
+      <p class="body-lg" style="max-width:440px;margin:12px auto 0" data-r>400+ organisations have already deployed In My Space. Let's build something extraordinary.</p>
+      <div class="cta-btns">
+        <a href="contact.html" class="btn btn-primary">GET IN TOUCH</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer id="footer"></footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  buildNav('About');
+  buildFooter();
+
+  const a = IMS.about;
+  q('#ab-ey').textContent       = a.eyebrow;
+  q('#ab-head').textContent     = a.heading;
+  q('#ab-body').textContent     = a.body;
+  q('#ab-mission').textContent  = a.mission;
+  q('#ab-approach').textContent = a.approach;
+
+  q('#ab-stats').innerHTML = a.stats.map(s => `
+    <div class="about-stat" data-r>
+      <div class="about-val">${s.value}</div>
+      <div class="label dimmed" style="margin-top:8px">${s.label}</div>
+    </div>`).join('');
+
+  q('#ab-team').innerHTML = a.team.map(m => `
+    <div class="team-card" data-r>
+      <div class="team-av">${m.initials}</div>
+      <p style="font-family:var(--font-head);font-size:0.9rem;font-weight:600">${m.name}</p>
+      <p class="body-sm" style="font-size:0.72rem;margin-top:3px">${m.role}</p>
+    </div>`).join('');
+});
+</script>
+</body>
+</html>
